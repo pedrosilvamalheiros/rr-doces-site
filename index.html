@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RR Doces</title>
-<meta name="claude:search" content="Protótipo de site para uma distribuidora de bombons, chocolates, balas e bebidas, com kits prontos por tamanho de festa, calculadora de bebidas e doces por convidado, com abertura azul animada no tema do logo, logo que acompanha o mouse, doces que giram ao toque e bandeirinhas ao vento, catálogo de produtos e contatos. O visitante filtra por categoria, busca, ordena por preço, monta um pedido com quantidades e envia a lista pronta pelo WhatsApp. Também conhecido como site de docería, loja de festa, catálogo online com carrinho ou vitrine digital.">
+<meta name="claude:search" content="Protótipo de site para uma distribuidora de bombons, chocolates, balas e bebidas, com ofertas, ficha de cada produto, kits prontos com desconto por tamanho de festa, calculadora de bebidas e doces por convidado, com abertura azul animada no tema do logo, logo que acompanha o mouse, doces que giram ao toque e bandeirinhas ao vento, catálogo de produtos e contatos. O visitante filtra por categoria, busca, ordena por preço, monta um pedido com quantidades e envia a lista pronta pelo WhatsApp. Também conhecido como site de docería, loja de festa, catálogo online com carrinho ou vitrine digital.">
 <meta name="description" content="RR Doces: doces, balas, chocolates e artigos de festa. Veja os produtos disponíveis e faça seu pedido pelo WhatsApp.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#021f5b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="RR Doces">
+<meta property="og:title" content="RR Doces – Distribuidora de doces e bebidas">
+<meta property="og:description" content="Bombons, chocolates, balas e bebidas por caixa, pacote e fardo. Monte o pedido no site e envie pelo WhatsApp.">
+<meta property="og:url" content="https://pedrosilvamalheiros.github.io/rr-doces-site/">
+<meta property="og:image" content="https://pedrosilvamalheiros.github.io/rr-doces-site/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -234,7 +246,7 @@ section{position:relative}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* kits */
-.kit-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;align-items:start}
+.kit-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;align-items:stretch}
 .kit{--kc:var(--p);background:var(--card);border-radius:26px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column;transition:transform .35s var(--mola),box-shadow .35s}
 .kit:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 0 -6px color-mix(in srgb,var(--kc) 30%,transparent)}
 .kit-arte{background:var(--kc);position:relative;aspect-ratio:16/10;overflow:hidden}
@@ -371,6 +383,85 @@ footer{background:var(--fundo);color:rgb(255 255 255/.8)}
 .porta{transform-box:fill-box;transform-origin:50% 0;animation:sobePorta 1.1s ease-out both}
 @keyframes sobePorta{from{transform:scaleY(2.6)}}
 
+/* ===== v6: polimento (ofertas, ficha, kits, leitura no celular) ===== */
+html{overflow-x:clip}
+.prod .foto{background:radial-gradient(120% 95% at 50% 35%,#fff 0,light-dark(#eef3fc,#22305a) 62%,light-dark(#dde7f7,#1a2547) 100%);cursor:pointer}
+.prod .foto:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+.selo-of{position:absolute;top:10px;right:10px;background:var(--a);color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:99px;box-shadow:0 3px 0 #8e0200}
+.nome-btn{all:unset;cursor:pointer;font:inherit;color:inherit;line-height:1.2}
+.nome-btn:hover{text-decoration:underline;text-decoration-color:var(--a);text-underline-offset:3px}
+.nome-btn:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:4px}
+.precos{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.precos .preco{margin:0;padding:0}
+.precos .de{font-size:14px;color:var(--mute)}
+.eco{display:inline-block;background:light-dark(#fff1cc,#3b300f);color:light-dark(#7a4a00,#ffd879);font-weight:800;font-size:13px;padding:2px 10px;border-radius:8px}
+/* kits */
+.itens-kit{gap:8px!important;margin:12px 0 6px!important}
+.itens-kit li{display:grid!important;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tile);border-radius:14px;padding:6px 10px 6px 6px}
+.itens-kit .mini-k{width:48px;height:42px;border-radius:10px;background:radial-gradient(circle at 50% 40%,#fff,#e7eefb);overflow:hidden;display:grid;place-items:center}
+.itens-kit .mini-k svg{width:100%;height:100%}
+.itens-kit .n{font-size:15px;line-height:1.25}
+.itens-kit .n b{color:var(--preco);min-width:0}
+.itens-kit .v{font-weight:700;font-size:14px;white-space:nowrap;color:var(--mute)}
+.itens-kit li.fora{text-decoration:none;opacity:.55}
+.itens-kit li.fora .n{text-decoration:line-through}
+.kit .kit-preco{display:grid;gap:4px;justify-content:stretch}
+.kit .kit-preco .de{font-size:15px;color:var(--mute)}
+.por-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dica-arraste{display:none;font-size:14px;color:var(--mute);text-align:center;margin:0 0 10px}
+@media(max-width:1100px){
+  .kits .dica-arraste{display:block}
+  .kit-lista{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(380px,46%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:6px 2px 18px;scrollbar-width:thin}
+  .kit{scroll-snap-align:start}
+  .kit:hover{transform:none}
+}
+@media(max-width:700px){.kit-lista{grid-auto-columns:86%}}
+/* calculadora */
+@media(max-width:980px){.calc-grade{grid-template-columns:1fr}.calc-res{max-width:620px}}
+.sugestao li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+@media(max-width:460px){.sugestao li{grid-template-columns:1fr}.sugestao li span:last-child{color:var(--mute);font-size:15px}}
+/* catálogo no celular */
+@media(max-width:600px){.cat .top{display:block}.ferr{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:10px}.ferr #q{grid-column:1/-1;width:100%;order:-1}.ferr select{width:100%}.prod .precos .de{font-size:13px}.eco{font-size:12px}.selo-of{font-size:12px;top:8px;right:8px}}
+/* galpão legível no celular */
+.fachada-caixa .dica-arraste{color:rgb(255 255 255/.75);margin-top:8px}
+@media(max-width:640px){.fachada-caixa .dica-arraste{display:block}.fachada{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*max(5vw,16px))}.fachada::-webkit-scrollbar{display:none}.fachada svg{width:600px;max-width:none}}
+/* ficha do produto */
+#veuFicha{z-index:34}
+body.ficha-on #veuFicha{opacity:1;pointer-events:auto}
+.janela{position:fixed;z-index:35;left:50%;top:50%;width:min(880px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;background:var(--card);color:var(--ink);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);box-shadow:0 24px 60px rgb(0 10 40/.4);opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.96);transition:opacity .25s,transform .35s var(--mola)}
+body.ficha-on .janela{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.janela .fechar{position:absolute;top:12px;right:12px;z-index:2;background:var(--s);color:#fff}
+.foto-g{position:relative;background:radial-gradient(110% 90% at 50% 38%,#fff 0,#eef3fc 58%,#d9e4f6 100%);display:grid;place-items:center;padding:28px;min-height:320px}
+.foto-g svg,.foto-g img{width:100%;max-width:440px;height:auto}
+.foto-g .selo-of{top:16px;left:16px;right:auto;font-size:15px}
+.ficha-corpo{padding:28px 28px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ficha-corpo h3{font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--titulo);padding-right:40px}
+.ficha-corpo p{margin:4px 0;color:var(--mute)}
+.ficha-corpo .precos{margin-top:6px}
+.ficha-corpo .preco{font-size:34px;font-weight:800;color:var(--preco)}
+.ficha-corpo .preco small{font-size:16px;font-weight:500;color:var(--mute)}
+.ficha-corpo [data-ctl]{width:100%;margin-top:6px}
+.ver-pedido{border:0;background:none;color:var(--titulo);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+@media(max-width:640px){
+  .janela{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92%;border-radius:24px 24px 0 0;grid-template-columns:1fr;transform:translateY(100%)}
+  body.ficha-on .janela{transform:none}
+  .foto-g{min-height:0;padding:20px 20px 8px}
+  .foto-g svg{max-width:300px}
+  .ficha-corpo{padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+}
+
+@media(max-width:700px){.itens-kit li{grid-template-columns:42px minmax(0,1fr)}.itens-kit .mini-k{width:42px;height:38px;grid-row:span 2}.itens-kit .v{grid-column:2;font-size:13.5px}}
+@media(max-width:980px){.calc-res{max-width:none}}
+@media(max-width:700px){.cont{padding-top:calc(24px + clamp(30px,4.5vw,60px))}}
+.aviso{border-radius:16px;font-size:15px;line-height:1.35}
+@media(max-width:640px){.foto-g svg{max-width:230px}}
+.medio{display:none}
+@media(max-width:1100px) and (min-width:701px){.largo{display:none}.medio{display:inline}}
+
+.itens-kit li.extra{display:none!important}
+.kit.aberto .itens-kit li.extra{display:grid!important;animation:sobe .35s ease-out both}
+.mais-itens{align-self:flex-start;border:0;background:none;color:var(--titulo);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0;margin-bottom:4px}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -413,8 +504,9 @@ footer{background:var(--fundo);color:rgb(255 255 255/.8)}
       <h2>Você faz a festa</h2>
       <p>Bebidas, bombons e salgadinhos já separados. Escolha o kit do tamanho da sua festa e coloque tudo no pedido de uma vez.</p>
     </div>
+    <p class="dica-arraste">Arraste para o lado para ver os outros kits</p>
     <div class="kit-lista" id="kitLista"></div>
-    <p class="nota">Kits e preços de exemplo. O valor é a soma dos produtos do catálogo.</p>
+    <p class="nota">Kits, preços e descontos de exemplo.</p>
   </div>
 </section>
 
@@ -502,7 +594,7 @@ footer{background:var(--fundo);color:rgb(255 255 255/.8)}
 <section class="cont band" id="contato">
   <svg class="onda-topo" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v22C1000 58 800 58 600 32S200 2 0 36z" fill="var(--tile)"/><path d="M0 36C200 2 400 6 600 32s400 26 600-10" fill="none" stroke="var(--a)" stroke-width="4"/></svg>
   <div class="wrap cont-grade">
-    <div class="fachada" aria-hidden="true">
+    <div class="fachada-caixa"><div class="fachada" aria-hidden="true">
       <svg viewBox="0 0 460 360" id="galpao">
         <defs>
           <pattern id="chapaAzul" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#0b4fa3"/><rect width="3" height="10" fill="#0a448f"/></pattern>
@@ -525,7 +617,7 @@ footer{background:var(--fundo);color:rgb(255 255 255/.8)}
         <text x="400" y="178" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#d70300" id="placa">ABERTO</text>
         <rect x="20" y="346" width="420" height="6" fill="#9aa6bb"/>
       </svg>
-    </div>
+    </div><p class="dica-arraste">Arraste para ver o galpão inteiro</p></div>
     <div class="cont-info">
       <h2>Venha até a distribuidora</h2>
       <dl id="dados"></dl>
@@ -567,6 +659,12 @@ footer{background:var(--fundo);color:rgb(255 255 255/.8)}
   </div>
 </aside>
 
+<div class="veu" id="veuFicha"></div>
+<div class="janela" id="janela" role="dialog" aria-modal="true" aria-labelledby="fichaNome" aria-hidden="true" inert>
+  <button class="fechar" id="fecharFicha" type="button" aria-label="Fechar">×</button>
+  <div class="foto-g" id="fichaFoto"></div>
+  <div class="ficha-corpo" id="fichaCorpo"></div>
+</div>
 <div class="aviso" id="aviso" role="status"></div>
 <div id="festa" aria-hidden="true"></div>
 
@@ -587,29 +685,29 @@ const LOJA = {
   // dias: 0 = domingo … 6 = sábado; null = fechado
   horario: { 1:["08:00","18:00"], 2:["08:00","18:00"], 3:["08:00","18:00"], 4:["08:00","18:00"], 5:["08:00","18:00"], 6:["08:00","13:00"], 0:null },
   moeda: "BRL",
-  // disponibilidade: "sim" | "poucas" | "nao"
+  // disponibilidade: "sim" | "poucas" | "nao"; de: preço antigo (deixa o produto em oferta); detalhe: texto da ficha do produto
   // foto: deixe vazio para usar o desenho, ou coloque o caminho de uma imagem (ex.: "fotos/bombons.jpg")
   produtos: [
-    { id:"caixa", nome:"Caixa de bombons sortidos 1 kg", categoria:"Chocolates e bombons", preco:54.90, unidade:"cx", disponibilidade:"sim", desenho:"caixa", foto:"" },
-    { id:"bombom", nome:"Bombom recheado (pacote 50 un)", categoria:"Chocolates e bombons", preco:39.90, unidade:"pct", disponibilidade:"sim", desenho:"bombom", foto:"" },
-    { id:"barra", nome:"Chocolate ao leite 90 g (caixa 14 un)", categoria:"Chocolates e bombons", preco:72.00, unidade:"cx", disponibilidade:"sim", desenho:"chocolate", foto:"" },
-    { id:"wafer", nome:"Wafer de chocolate (caixa 24 un)", categoria:"Chocolates e bombons", preco:28.80, unidade:"cx", disponibilidade:"poucas", desenho:"wafer", foto:"" },
-    { id:"pirulito", nome:"Pirulito colorido (pacote 50 un)", categoria:"Balas e pirulitos", preco:18.90, unidade:"pct", disponibilidade:"sim", desenho:"pirulito", foto:"" },
-    { id:"bala", nome:"Bala mastigável sortida 600 g", categoria:"Balas e pirulitos", preco:12.40, unidade:"pct", disponibilidade:"sim", desenho:"bala", foto:"" },
-    { id:"goma", nome:"Bala de goma 1 kg", categoria:"Balas e pirulitos", preco:24.90, unidade:"pct", disponibilidade:"nao", desenho:"goma", foto:"" },
-    { id:"pacoca", nome:"Paçoca rolha (pote 50 un)", categoria:"Balas e pirulitos", preco:16.50, unidade:"pote", disponibilidade:"sim", desenho:"pacoca", foto:"" },
-    { id:"refri", nome:"Refrigerante 2 L (fardo 6 un)", categoria:"Bebidas", preco:47.90, unidade:"fardo", disponibilidade:"sim", desenho:"refri", foto:"" },
-    { id:"lata", nome:"Refrigerante lata 350 ml (fardo 12 un)", categoria:"Bebidas", preco:39.90, unidade:"fardo", disponibilidade:"sim", desenho:"lata", foto:"" },
-    { id:"suco", nome:"Suco de caixinha 200 ml (caixa 27 un)", categoria:"Bebidas", preco:35.10, unidade:"cx", disponibilidade:"poucas", desenho:"suco", foto:"" },
-    { id:"agua", nome:"Água mineral 500 ml (fardo 12 un)", categoria:"Bebidas", preco:14.40, unidade:"fardo", disponibilidade:"sim", desenho:"agua", foto:"" },
-    { id:"salgadinho", nome:"Salgadinho de milho 45 g (pacote 10 un)", categoria:"Biscoitos e salgadinhos", preco:19.90, unidade:"pct", disponibilidade:"sim", desenho:"salgadinho", foto:"" },
-    { id:"biscoito", nome:"Biscoito recheado 130 g (caixa 20 un)", categoria:"Biscoitos e salgadinhos", preco:46.00, unidade:"cx", disponibilidade:"sim", desenho:"biscoito", foto:"" }
+    { id:"caixa", nome:"Caixa de bombons sortidos 1 kg", categoria:"Chocolates e bombons", preco:54.90, unidade:"cx", disponibilidade:"sim", desenho:"caixa", detalhe:"Bombons sortidos de chocolate ao leite e recheios variados, em caixa de presente de 1 kg.", de:64.90, foto:"" },
+    { id:"bombom", nome:"Bombom recheado (pacote 50 un)", categoria:"Chocolates e bombons", preco:39.90, unidade:"pct", disponibilidade:"sim", desenho:"bombom", detalhe:"Pacote com 50 bombons recheados, embalados um a um. Bons para lembrancinhas e para a mesa da festa.", foto:"" },
+    { id:"barra", nome:"Chocolate ao leite 90 g (caixa 14 un)", categoria:"Chocolates e bombons", preco:72.00, unidade:"cx", disponibilidade:"sim", desenho:"chocolate", detalhe:"Caixa com 14 barras de chocolate ao leite de 90 g. Ideal para revenda no balcão.", foto:"" },
+    { id:"wafer", nome:"Wafer de chocolate (caixa 24 un)", categoria:"Chocolates e bombons", preco:28.80, unidade:"cx", disponibilidade:"poucas", desenho:"wafer", detalhe:"Caixa com 24 wafers recheados de chocolate, embalados individualmente.", foto:"" },
+    { id:"pirulito", nome:"Pirulito colorido (pacote 50 un)", categoria:"Balas e pirulitos", preco:18.90, unidade:"pct", disponibilidade:"sim", desenho:"pirulito", detalhe:"Pacote com 50 pirulitos coloridos, em sabores sortidos.", foto:"" },
+    { id:"bala", nome:"Bala mastigável sortida 600 g", categoria:"Balas e pirulitos", preco:12.40, unidade:"pct", disponibilidade:"sim", desenho:"bala", detalhe:"Pacote de 600 g de balas mastigáveis em sabores de frutas.", foto:"" },
+    { id:"goma", nome:"Bala de goma 1 kg", categoria:"Balas e pirulitos", preco:24.90, unidade:"pct", disponibilidade:"nao", desenho:"goma", detalhe:"Pacote de 1 kg de balas de goma em formatos e cores variados.", foto:"" },
+    { id:"pacoca", nome:"Paçoca rolha (pote 50 un)", categoria:"Balas e pirulitos", preco:16.50, unidade:"pote", disponibilidade:"sim", desenho:"pacoca", detalhe:"Pote com 50 paçocas rolha, embaladas uma a uma.", foto:"" },
+    { id:"refri", nome:"Refrigerante 2 L (fardo 6 un)", categoria:"Bebidas", preco:47.90, unidade:"fardo", disponibilidade:"sim", desenho:"refri", detalhe:"Fardo com 6 garrafas de refrigerante de 2 litros.", de:52.90, foto:"" },
+    { id:"lata", nome:"Refrigerante lata 350 ml (fardo 12 un)", categoria:"Bebidas", preco:39.90, unidade:"fardo", disponibilidade:"sim", desenho:"lata", detalhe:"Fardo com 12 latas de refrigerante de 350 ml.", de:44.90, foto:"" },
+    { id:"suco", nome:"Suco de caixinha 200 ml (caixa 27 un)", categoria:"Bebidas", preco:35.10, unidade:"cx", disponibilidade:"poucas", desenho:"suco", detalhe:"Caixa com 27 sucos de caixinha de 200 ml, com canudo.", foto:"" },
+    { id:"agua", nome:"Água mineral 500 ml (fardo 12 un)", categoria:"Bebidas", preco:14.40, unidade:"fardo", disponibilidade:"sim", desenho:"agua", detalhe:"Fardo com 12 garrafas de água mineral sem gás de 500 ml.", foto:"" },
+    { id:"salgadinho", nome:"Salgadinho de milho 45 g (pacote 10 un)", categoria:"Biscoitos e salgadinhos", preco:19.90, unidade:"pct", disponibilidade:"sim", desenho:"salgadinho", detalhe:"Pacote com 10 salgadinhos de milho de 45 g.", foto:"" },
+    { id:"biscoito", nome:"Biscoito recheado 130 g (caixa 20 un)", categoria:"Biscoitos e salgadinhos", preco:46.00, unidade:"cx", disponibilidade:"sim", desenho:"biscoito", detalhe:"Caixa com 20 pacotes de biscoito recheado de 130 g.", de:52.00, foto:"" }
   ],
-  // kits de festa: id do produto e quantidade
+  // kits de festa: id do produto e quantidade; desconto = 0.05 é 5% abaixo da soma dos itens
   kits: [
-    { id:"festinha", nome:"Festinha", convidados:20, cor:"#0b4fa3", itens:{ refri:1, suco:1, bombom:1, pirulito:1, salgadinho:1 } },
-    { id:"aniversario", nome:"Aniversário", convidados:40, cor:"#d70300", itens:{ refri:2, lata:1, agua:1, bombom:1, pirulito:1, pacoca:1, salgadinho:2 } },
-    { id:"festao", nome:"Festão", convidados:80, cor:"#0a2a7a", itens:{ refri:4, lata:2, agua:2, caixa:1, bombom:2, pirulito:2, goma:1, salgadinho:4, biscoito:1 } }
+    { id:"festinha", nome:"Festinha", convidados:20, cor:"#0b4fa3", desconto:.05, itens:{ refri:1, suco:1, bombom:1, pirulito:1, salgadinho:1 } },
+    { id:"aniversario", nome:"Aniversário", convidados:40, cor:"#d70300", desconto:.07, itens:{ refri:2, lata:1, agua:1, bombom:1, pirulito:1, pacoca:1, salgadinho:2 } },
+    { id:"festao", nome:"Festão", convidados:80, cor:"#0a2a7a", desconto:.10, itens:{ refri:4, lata:2, agua:2, caixa:1, bombom:2, pirulito:2, goma:1, salgadinho:4, biscoito:1 } }
   ]
 };
 /* ========================================================= */
@@ -662,7 +760,7 @@ Object.assign(D, {
   wafer: sombra(64) + `<rect x="40" y="76" width="120" height="40" rx="6" fill="#ff7a1a"/><path d="M40 82l-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3M160 82l6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3 6 3-6 3" stroke="#ff7a1a" stroke-width="3" fill="none"/><rect x="58" y="84" width="84" height="24" rx="4" fill="#e3b77a"/><path d="M58 92h84M58 100h84M72 84v24M86 84v24M100 84v24M114 84v24M128 84v24" stroke="#c18a48" stroke-width="2"/><path d="M46 80h108" stroke="#fff" stroke-width="3" opacity=".35"/>`
 });
 const defs = `<defs><radialGradient id="brilho" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff5a50" stop-opacity=".7"/><stop offset="1" stop-color="#8a0000" stop-opacity=".2"/></radialGradient></defs>`;
-const svgProd = k => `<svg viewBox="0 0 200 150" aria-hidden="true">${defs}${D[k]||D.brigadeiro}</svg>`;
+const svgProd = k => `<svg viewBox="26 10 148 132" aria-hidden="true">${defs}${D[k]||D.bombom}</svg>`;
 
 /* abertura: bandeirinhas, confete e doces em volta do logo */
 {
@@ -683,6 +781,8 @@ const svgProd = k => `<svg viewBox="0 0 200 150" aria-hidden="true">${defs}${D[k
     item("balao",140,270,1.6,-8,"largo",0,26) + item("pirulito",1070,270,1.5,14,"largo",1.2,22) +
     item("caixa",160,580,1.2,-4,"largo",2.1,18) + item("bala",1050,580,1.3,-12,"largo",.6,20) +
     item("refri",280,430,.8,8,"largo",1.6,10) + item("goma",940,420,.9,0,"largo",2.6,12) +
+    item("balao",250,210,1,-8,"medio",0,18) + item("pirulito",955,200,.95,14,"medio",1.2,16) +
+    item("caixa",270,680,.85,-4,"medio",2.1,12) + item("bala",935,680,.85,-12,"medio",.6,14) +
     item("balao",480,140,.8,-8,"estreito",0) + item("pirulito",735,130,.75,14,"estreito",1) +
     item("caixa",495,640,.65,-4,"estreito",2) + item("bala",710,640,.7,-12,"estreito",.5);
 }
@@ -770,6 +870,16 @@ const avisar = t => { const a=$("#aviso"); a.textContent=t; a.classList.add("ver
 
 /* pedido (carrinho) */
 const porId = Object.fromEntries(LOJA.produtos.map(p => [p.id, p]));
+const fmtR = v => fmt.format(v);
+for (const k of (LOJA.kits||[])) {
+  const itens = Object.entries(k.itens).filter(([id,q]) => porId[id] && porId[id].disponibilidade!=="nao" && q>0);
+  const soma = itens.reduce((a,[id,q]) => a + porId[id].preco*q, 0);
+  const preco = k.desconto ? Math.min(soma, Math.floor(soma*(1-k.desconto)) + .9) : soma;
+  k.soma = soma; k.preco = Math.round(preco*100)/100;
+  porId["kit-"+k.id] = { id:"kit-"+k.id, nome:`Kit ${k.nome} (até ${k.convidados} convidados)`, categoria:"Kits", preco:k.preco, unidade:"kit", disponibilidade: itens.length ? "sim" : "nao", desenho: porId[itens[0]?.[0]]?.desenho || "bombom", foto:"", itens:Object.fromEntries(itens) };
+}
+const emOferta = p => p.de && p.de > p.preco;
+const precoHTML = p => `<div class="precos">${emOferta(p) ? `<span class="de">de <s>${esc(fmtR(p.de))}</s></span>` : ""}<span class="preco">${esc(fmtR(p.preco))}${p.unidade?` <small>/ ${esc(p.unidade)}</small>`:""}</span>${emOferta(p) ? `<span class="eco">Economize ${esc(fmtR(p.de-p.preco))}</span>` : ""}</div>`;
 let pedido = ler("rr-pedido", {});
 for (const k in pedido) if (!porId[k] || porId[k].disponibilidade==="nao" || !(pedido[k]>0)) delete pedido[k];
 $("#nomeCliente").value = ler("rr-nome", "");
@@ -778,7 +888,7 @@ if (ler("rr-modo","") === "Entrega") $("#modoEntrega").checked = true;
 const totalItens = () => Object.values(pedido).reduce((a,b)=>a+b,0);
 const totalValor = () => Object.entries(pedido).reduce((a,[k,n])=>a+porId[k].preco*n,0);
 const mensagem = () => {
-  const linhas = Object.entries(pedido).map(([k,n]) => `• ${n}x ${porId[k].nome} — ${fmt.format(porId[k].preco*n)}`);
+  const linhas = Object.entries(pedido).map(([k,n]) => `• ${n}x ${porId[k].nome} — ${fmt.format(porId[k].preco*n)}` + (porId[k].itens ? "\n" + Object.entries(porId[k].itens).map(([i,q]) => `    ${q*n}x ${porId[i].nome}`).join("\n") : ""));
   const nome = $("#nomeCliente").value.trim();
   const modo = document.querySelector("input[name=modo]:checked").value;
   return `Olá, ${LOJA.nome}! Quero fazer um pedido:\n\n${linhas.join("\n")}\n\nTotal: ${fmt.format(totalValor())}\n${modo}` + (nome ? `\nNome: ${nome}` : "");
@@ -858,11 +968,11 @@ const desenhar = (animar) => {
   $("#resumo").textContent = `${disp} de ${LOJA.produtos.length} produtos disponíveis hoje`;
   $("#grelha").innerHTML = l.length ? l.map((p,i) => `
     <article class="prod ${p.disponibilidade==="nao"?"esg":""} ${animar?"troca":""}" style="${animar?`animation-delay:${Math.min(i,8)*35}ms`:""}">
-      <div class="foto">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">` : svgProd(p.desenho)}<span class="disp ${esc(p.disponibilidade)}">${etiqueta[p.disponibilidade]||""}</span></div>
+      <div class="foto" data-ficha="${esc(p.id)}" role="button" tabindex="0" aria-label="Ver detalhes de ${esc(p.nome)}">${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : svgProd(p.desenho)}<span class="disp ${esc(p.disponibilidade)}">${etiqueta[p.disponibilidade]||""}</span>${emOferta(p)?`<span class="selo-of">Oferta</span>`:""}</div>
       <div class="corpo">
         <span class="cat-n">${esc(p.categoria)}</span>
-        <h3>${esc(p.nome)}</h3>
-        <span class="preco">${esc(fmt.format(p.preco))}${p.unidade?` <small>/ ${esc(p.unidade)}</small>`:""}</span>
+        <h3><button type="button" class="nome-btn" data-ficha="${esc(p.id)}">${esc(p.nome)}</button></h3>
+        ${precoHTML(p)}
         <div data-ctl="${esc(p.id)}">${controle(p)}</div>
       </div>
     </article>`).join("") : `<p class="vazio">Nenhum produto encontrado com esses filtros. Tente outra categoria ou limpe a busca.</p>`;
@@ -921,29 +1031,34 @@ document.addEventListener("click", e => {
   const cena = k => {
     const ids = Object.keys(k.itens).filter(id => porId[id]);
     const pref = l => ids.find(i => l.includes(i)) || ids[0];
-    const pick = [pref(["refri","lata","agua"]), pref(["caixa","bombom","barra"]), pref(["pirulito","salgadinho","pacoca"])];
+    const n = LOJA.kits.indexOf(k);
+    const pick = [pref(n===1?["lata","refri"]:["refri","lata","agua"]), pref(n===0?["bombom","caixa"]:n===1?["pacoca","bombom"]:["caixa","bombom","barra"]), pref(n===1?["salgadinho","pirulito"]:["pirulito","salgadinho","pacoca"])];
     const pos = [[95,140,1.05,-6],[200,150,1.3,0],[305,140,1.05,6]];
     return `<svg viewBox="0 0 400 250" aria-hidden="true">${defs}<ellipse cx="200" cy="232" rx="170" ry="12" fill="#000" opacity=".18"/>` +
       pick.map((id,i) => `<g class="pec"><g transform="translate(${pos[i][0]} ${pos[i][1]}) rotate(${pos[i][3]}) scale(${pos[i][2]}) translate(-100 -80)">${D[porId[id].desenho]}</g></g>`).join("") + `</svg>`;
   };
   $("#kitLista").innerHTML = (LOJA.kits||[]).map(k => {
-    const linhas = Object.entries(k.itens).filter(([id]) => porId[id]).map(([id,q]) => { const p = porId[id], fora = p.disponibilidade==="nao";
-      return `<li class="${fora?"fora":""}"><b>${q}×</b><span>${esc(p.nome)}${fora?" (esgotado)":""}</span></li>`; }).join("");
-    const total = Object.entries(k.itens).reduce((a,[id,q]) => a + (porId[id] && porId[id].disponibilidade!=="nao" ? porId[id].preco*q : 0), 0);
+    const lista = Object.entries(k.itens).filter(([id]) => porId[id]), MAX = 5, resto = lista.length - MAX;
+    const linhas = lista.map(([id,q],i) => { const p = porId[id], fora = p.disponibilidade==="nao";
+      return `<li class="${fora?"fora":""} ${i>=MAX?"extra":""}"><span class="mini-k">${svgProd(p.desenho)}</span><span class="n"><b>${q}×</b> ${esc(p.nome)}${fora?" (esgotado, fora do kit)":""}</span><span class="v">${fora?"":esc(fmtR(p.preco*q))}</span></li>`; }).join("");
+    const eco = k.soma - k.preco;
     return `<article class="kit" style="--kc:${esc(k.cor)}">
       <div class="kit-arte">${cena(k)}</div><div class="recorte"></div>
       <div class="kit-corpo">
         <h3>${esc(k.nome)}</h3>
         <span class="conv">Para até ${esc(k.convidados)} convidados</span>
-        <ul>${linhas}</ul>
-        <div class="kit-preco"><span>Total do kit</span><strong>${esc(fmt.format(total))}</strong></div>
+        <ul class="itens-kit">${linhas}</ul>
+        ${resto > 0 ? `<button type="button" class="mais-itens" aria-expanded="false" data-n="${resto}">Ver mais ${resto} ${resto>1?"itens":"item"}</button>` : ""}
+        <div class="kit-preco">${eco > 0 ? `<span class="de">separado: <s>${esc(fmtR(k.soma))}</s></span>` : ""}<div class="por-linha"><strong>${esc(fmtR(k.preco))}</strong>${eco > 0 ? `<span class="eco">Economize ${esc(fmtR(eco))}</span>` : ""}</div></div>
         <button type="button" class="btn" data-kit="${esc(k.id)}">Colocar kit no pedido</button>
       </div></article>`;
   }).join("");
   $("#kitLista").addEventListener("click", e => {
+    const m = e.target.closest(".mais-itens");
+    if (m) { const k = m.closest(".kit"), ab = k.classList.toggle("aberto"); m.setAttribute("aria-expanded", ab); m.textContent = ab ? "Mostrar menos" : `Ver mais ${m.dataset.n} ${m.dataset.n>1?"itens":"item"}`; return; }
     const b = e.target.closest("[data-kit]"); if (!b) return;
     const k = LOJA.kits.find(x => x.id === b.dataset.kit);
-    somar(k.itens, `Kit ${k.nome}`, b.closest(".kit").querySelector(".kit-arte svg"));
+    somar({ ["kit-"+k.id]: 1 }, `Kit ${k.nome}`, b.closest(".kit").querySelector(".kit-arte svg"));
   });
 }
 
@@ -1031,6 +1146,39 @@ document.addEventListener("click", e => {
     catch(e) { avisar(LOJA.endereco); }
   });
 }
+
+/* ficha do produto */
+{
+  const j = $("#janela"); let volta = null;
+  const fichaAbrir = (id, de) => {
+    const p = porId[id]; if (!p) return;
+    volta = de || null;
+    $("#fichaFoto").innerHTML = (p.foto ? `<img src="${esc(p.foto)}" alt="">` : svgProd(p.desenho)) + (emOferta(p) ? `<span class="selo-of">Oferta</span>` : "");
+    $("#fichaCorpo").innerHTML = `
+      <span class="cat-n">${esc(p.categoria)}</span>
+      <h3 id="fichaNome">${esc(p.nome)}</h3>
+      <span class="disp ${esc(p.disponibilidade)}">${etiqueta[p.disponibilidade]||""}</span>
+      ${p.detalhe ? `<p>${esc(p.detalhe)}</p>` : ""}
+      ${precoHTML(p)}
+      <div data-ctl="${esc(p.id)}">${controle(p)}</div>
+      <button type="button" class="ver-pedido" id="fichaPedido">Ver meu pedido</button>`;
+    document.body.classList.add("ficha-on"); j.setAttribute("aria-hidden","false"); j.inert = false;
+    $("#fecharFicha").focus();
+  };
+  const fichaFechar = () => {
+    if (!document.body.classList.contains("ficha-on")) return;
+    document.body.classList.remove("ficha-on"); j.setAttribute("aria-hidden","true"); j.inert = true;
+    if (volta && document.contains(volta)) volta.focus();
+  };
+  $("#grelha").addEventListener("click", e => { const f = e.target.closest("[data-ficha]"); if (f) fichaAbrir(f.dataset.ficha, f); });
+  $("#grelha").addEventListener("keydown", e => { const f = e.target.closest(".foto[data-ficha]"); if (f && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); fichaAbrir(f.dataset.ficha, f); } });
+  $("#fecharFicha").addEventListener("click", fichaFechar);
+  $("#veuFicha").addEventListener("click", fichaFechar);
+  j.addEventListener("click", e => { if (e.target.closest("#fichaPedido")) { fichaFechar(); abrir(true); } });
+  addEventListener("keydown", e => { if (e.key==="Escape") fichaFechar(); });
+}
+/* galpão começa centrado no celular */
+{ const f = document.querySelector(".fachada"); if (f && f.scrollWidth > f.clientWidth) f.scrollLeft = (f.scrollWidth - f.clientWidth)/2; }
 
 desenharChips(); desenhar(false); desenharPedido();
 }
