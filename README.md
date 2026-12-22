@@ -1,8 +1,8 @@
 # RR Doces – site de demonstração
 
-Protótipo do site da distribuidora RR Doces: abertura animada com o logo,
-kits de festa com desconto, calculadora de bebidas e doces, catálogo com ofertas,
-ficha de cada produto, pedido montado no site e enviado pelo WhatsApp, e página de contato.
+Protótipo do site da distribuidora RR Doces: abertura animada do galpão,
+início dentro da loja, cartazes de oferta, produtos em prateleiras com etiqueta de preço,
+kits de festa em caixas, calculadora com a mesa da festa, ficha de cada produto, pedido montado no site e enviado pelo WhatsApp, e página de contato.
 Ajustado para celular, tablet e computador, com imagem de prévia para links no WhatsApp.
 
 **Demonstração:** https://pedrosilvamalheiros.github.io/rr-doces-site/
